@@ -3,8 +3,8 @@
 
 declare module "chrome-devtools-mcp" {
   import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
-  import type { BrowserManager } from "chrome-devtools-mcp/build/src/BrowserManager.js";
-  import type { ServerConfig } from "chrome-devtools-mcp/build/src/config/ServerConfig.js";
+  import type { BrowserManager } from "chrome-devtools-mcp/out/Default/gen/src/BrowserManager.js";
+  import type { ServerConfig } from "chrome-devtools-mcp/out/Default/gen/src/config/ServerConfig.js";
 
   export class McpServer {
     /** Create and initialize a server with its own browser connection manager. */
@@ -18,7 +18,7 @@ declare module "chrome-devtools-mcp" {
   }
 }
 
-declare module "chrome-devtools-mcp/build/src/config/ServerConfig.js" {
+declare module "chrome-devtools-mcp/out/Default/gen/src/config/ServerConfig.js" {
   export class ServerConfig {
     private constructor();
 
@@ -28,8 +28,8 @@ declare module "chrome-devtools-mcp/build/src/config/ServerConfig.js" {
   }
 }
 
-declare module "chrome-devtools-mcp/build/src/BrowserManager.js" {
-  import type { ServerConfig } from "chrome-devtools-mcp/build/src/config/ServerConfig.js";
+declare module "chrome-devtools-mcp/out/Default/gen/src/BrowserManager.js" {
+  import type { ServerConfig } from "chrome-devtools-mcp/out/Default/gen/src/config/ServerConfig.js";
 
   export class BrowserManager {
     constructor(config: ServerConfig);

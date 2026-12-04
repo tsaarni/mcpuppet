@@ -1,4 +1,8 @@
 trustPolicy: no-downgrade
+trustPolicyExclude:
+  # Since 157.0.8080-0 (2026-09-30) published by chrome-devtools-npm without provenance;
+  # earlier versions used GitHub trusted publishing.
+  - chromium-bidi
 
 allowBuilds:
   esbuild: true

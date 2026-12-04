@@ -9,8 +9,8 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 // chrome-devtools-mcp exports its McpServer class from the package root.
 // It wraps the SDK McpServer internally and registers all DevTools tools.
 import { McpServer as DevToolsMcpServer } from "chrome-devtools-mcp";
-import { BrowserManager as DevToolsBrowserManager } from "chrome-devtools-mcp/build/src/BrowserManager.js";
-import { ServerConfig } from "chrome-devtools-mcp/build/src/config/ServerConfig.js";
+import { BrowserManager as DevToolsBrowserManager } from "chrome-devtools-mcp/out/Default/gen/src/BrowserManager.js";
+import { ServerConfig } from "chrome-devtools-mcp/out/Default/gen/src/config/ServerConfig.js";
 import type { Context } from "hono";
 
 import type { BrowserManager } from "./browser-manager.ts";
