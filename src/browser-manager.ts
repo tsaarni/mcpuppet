@@ -143,7 +143,8 @@ export class BrowserManager {
 
   async getPage(): Promise<Page> {
     if (!this.browser) throw new Error("Browser is not launched");
-    const page = await this.browser.newPage();
+    // Open in the background so creating a tab doesn't raise and focus the browser window.
+    const page = await this.browser.newPage({ background: true });
     await page.setExtraHTTPHeaders({ "Accept-Language": "en-US,en;q=0.9" });
     // Headless Chrome reports "HeadlessChrome/<version>" in its user agent, and
     // search engines such as DuckDuckGo answer it with a CAPTCHA. Report the

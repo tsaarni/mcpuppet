@@ -110,6 +110,8 @@ function buildServerArgs(): Record<string, unknown> {
     isolated: false,
     // Filesystem access: allow unrestricted paths since we're a local tool server.
     allowUnrestrictedPaths: true,
+    // Open new_page tabs in the background so they don't raise and focus the browser window.
+    backgroundNewPages: true,
     // Keep all tool categories enabled for embedded clients.
     categoryInput: true,
     categoryNavigation: true,
