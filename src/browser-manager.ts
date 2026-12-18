@@ -145,6 +145,11 @@ export class BrowserManager {
     if (!this.browser) throw new Error("Browser is not launched");
     const page = await this.browser.newPage();
     await page.setExtraHTTPHeaders({ "Accept-Language": "en-US,en;q=0.9" });
+    // Headless Chrome reports "HeadlessChrome/<version>" in its user agent, and
+    // search engines such as DuckDuckGo answer it with a CAPTCHA. Report the
+    // user agent of the same Chrome running headed. No-op when not headless.
+    const userAgent = await this.browser.userAgent();
+    await page.setUserAgent({ userAgent: userAgent.replace("HeadlessChrome/", "Chrome/") });
     logger.debug("Browser page created");
     return page;
   }
