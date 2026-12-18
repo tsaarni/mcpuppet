@@ -11,6 +11,7 @@ Environment variables:
   MCPUPPET_HOST                Bind address (default: 127.0.0.1)
   MCPUPPET_PORT                HTTP port (default: 5420)
   MCPUPPET_HEADLESS            Run browser headless (default: false)
+  MCPUPPET_COLOR_SCHEME        Force prefers-color-scheme: dark or light (follows system if empty)
   MCPUPPET_SLOW_MO             ms delay per Puppeteer action (default: 0)
   MCPUPPET_MAX_CONNECTIONS     Max concurrent sessions (default: 10)
   MCPUPPET_REQUEST_TIMEOUT_MS  Page request timeout in ms (default: 30000)

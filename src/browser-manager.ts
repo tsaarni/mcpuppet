@@ -47,7 +47,10 @@ export class BrowserManager {
     if (this.browser) return;
 
     const executablePath = config.executablePath || undefined;
-    logger.info({ headless: config.headless, userDataDir: config.userDataDir, executablePath }, "Launching Chrome");
+    logger.info(
+      { headless: config.headless, colorScheme: config.colorScheme, userDataDir: config.userDataDir, executablePath },
+      "Launching Chrome",
+    );
 
     // Remove lock files left by a previous unclean shutdown so Chrome doesn't
     // refuse to start or attach to a stale instance.
@@ -86,6 +89,10 @@ export class BrowserManager {
         "--lang=en-US",
         // Use ephemeral port for CDP — the actual port is read from DevToolsActivePort.
         "--remote-debugging-port=0",
+        // Value that pages see for prefers-color-scheme (Blink enum: 0 = dark, 1 = light).
+        ...(config.colorScheme
+          ? [`--blink-settings=preferredColorScheme=${config.colorScheme === "dark" ? 0 : 1}`]
+          : []),
       ],
     });
 

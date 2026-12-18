@@ -9,8 +9,16 @@ const envNumber = (name: string, fallback: number): number => {
 const envBoolean = (name: string, fallback: boolean): boolean =>
   process.env[name] ? process.env[name].toLowerCase() === "true" : fallback;
 
+// Empty means follow the system theme.
+const envColorScheme = (name: string): "dark" | "light" | "" => {
+  const value = (process.env[name] ?? "").toLowerCase();
+  if (value === "" || value === "dark" || value === "light") return value;
+  throw new Error(`Invalid ${name}: "${process.env[name]}" (expected "dark", "light" or empty)`);
+};
+
 export const config = {
   headless: envBoolean("MCPUPPET_HEADLESS", false),
+  colorScheme: envColorScheme("MCPUPPET_COLOR_SCHEME"),
   slowMo: envNumber("MCPUPPET_SLOW_MO", 0),
   maxConnections: envNumber("MCPUPPET_MAX_CONNECTIONS", 10),
   requestTimeoutMs: envNumber("MCPUPPET_REQUEST_TIMEOUT_MS", 15000),

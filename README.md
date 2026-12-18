@@ -69,6 +69,7 @@ All settings are environment variables:
 | `MCPUPPET_HOST` | `127.0.0.1` | Bind address |
 | `MCPUPPET_PORT` | `5420` | HTTP port |
 | `MCPUPPET_HEADLESS` | `false` | Run browser headless |
+| `MCPUPPET_COLOR_SCHEME` | _(empty)_ | Force `prefers-color-scheme` for all pages: `dark` or `light` (follows system theme if empty) |
 | `MCPUPPET_SLOW_MO` | `0` | ms delay per Puppeteer action (for human observation) |
 | `MCPUPPET_MAX_CONNECTIONS` | `10` | Max concurrent sessions |
 | `MCPUPPET_REQUEST_TIMEOUT_MS` | `30000` | Page request timeout (msec) |
