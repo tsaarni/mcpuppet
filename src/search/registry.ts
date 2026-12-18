@@ -3,6 +3,7 @@
 import { createLogger } from "../util/log.ts";
 
 const logger = createLogger("search");
+
 import type { SearchBackend } from "./interface.ts";
 
 const registry = new Map<string, SearchBackend>();

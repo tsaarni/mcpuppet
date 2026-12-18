@@ -7,6 +7,7 @@ import { Stage } from "../types.ts";
 import { createLogger } from "../util/log.ts";
 
 const logger = createLogger("navigate");
+
 import { resolveAndValidateDns, validateUrlPolicy } from "./url-policy.ts";
 
 /** Ignore errors that are expected when a request is already handled or the page is closed. */

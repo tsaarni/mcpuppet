@@ -5,16 +5,18 @@
 
 import assert from "node:assert/strict";
 import type http from "node:http";
-import type { IncomingMessage, ServerResponse } from "node:http";
 import test from "node:test";
 
 import { serve } from "@hono/node-server";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { Hono } from "hono";
-
-import { handleDevToolsMcpRequest, initDevToolsMcpProxy, shutdownDevToolsMcpSessions } from "../src/devtools-mcp-proxy.ts";
 import { BrowserManager } from "../src/browser-manager.ts";
+import {
+  handleDevToolsMcpRequest,
+  initDevToolsMcpProxy,
+  shutdownDevToolsMcpSessions,
+} from "../src/devtools-mcp-proxy.ts";
 
 // --- Helpers ---
 
@@ -133,7 +135,8 @@ void test("devtools-mcp: evaluate_script works (JavaScript evaluation enabled)",
     });
 
     const pagesResult = await client.callTool({ name: "list_pages", arguments: {} });
-    const pagesText = (pagesResult.content as Array<{ type: string; text: string }>).find((c) => c.type === "text")?.text ?? "";
+    const pagesText =
+      (pagesResult.content as Array<{ type: string; text: string }>).find((c) => c.type === "text")?.text ?? "";
     const pageIds = [...pagesText.matchAll(/^(\d+):/gm)].map((m) => parseInt(m[1], 10));
     const pageId = Math.max(...pageIds);
 
@@ -163,7 +166,8 @@ void test("devtools-mcp: take_snapshot returns page content", async () => {
     });
 
     const pagesResult = await client.callTool({ name: "list_pages", arguments: {} });
-    const pagesText = (pagesResult.content as Array<{ type: string; text: string }>).find((c) => c.type === "text")?.text ?? "";
+    const pagesText =
+      (pagesResult.content as Array<{ type: string; text: string }>).find((c) => c.type === "text")?.text ?? "";
     // Extract the highest page ID from the list
     const pageIds = [...pagesText.matchAll(/^(\d+):/gm)].map((m) => parseInt(m[1], 10));
     const pageId = Math.max(...pageIds);
@@ -174,7 +178,10 @@ void test("devtools-mcp: take_snapshot returns page content", async () => {
     });
     assert.ok(result.content);
     const text = (result.content as Array<{ type: string; text: string }>).find((c) => c.type === "text")?.text ?? "";
-    assert.ok(text.includes("RootWebArea") || text.includes("Snapshot Test"), `expected snapshot content, got: ${text}`);
+    assert.ok(
+      text.includes("RootWebArea") || text.includes("Snapshot Test"),
+      `expected snapshot content, got: ${text}`,
+    );
   } finally {
     await client.close();
   }
@@ -190,7 +197,8 @@ void test("devtools-mcp: navigate_page and take_screenshot work", async () => {
     });
 
     const pagesResult = await client.callTool({ name: "list_pages", arguments: {} });
-    const pagesText = (pagesResult.content as Array<{ type: string; text: string }>).find((c) => c.type === "text")?.text ?? "";
+    const pagesText =
+      (pagesResult.content as Array<{ type: string; text: string }>).find((c) => c.type === "text")?.text ?? "";
     const pageIds = [...pagesText.matchAll(/^(\d+):/gm)].map((m) => parseInt(m[1], 10));
     const pageId = Math.max(...pageIds);
 
@@ -199,9 +207,7 @@ void test("devtools-mcp: navigate_page and take_screenshot work", async () => {
       arguments: { pageId },
     });
     assert.ok(result.content);
-    const hasContent = (result.content as Array<{ type: string }>).some(
-      (c) => c.type === "image" || c.type === "text",
-    );
+    const hasContent = (result.content as Array<{ type: string }>).some((c) => c.type === "image" || c.type === "text");
     assert.ok(hasContent, "screenshot should return content");
   } finally {
     await client.close();
@@ -213,10 +219,7 @@ void test("devtools-mcp: multiple concurrent sessions work independently", async
   const { client: client2 } = await createClient();
   try {
     // Both sessions should be able to list tools independently
-    const [result1, result2] = await Promise.all([
-      client1.listTools(),
-      client2.listTools(),
-    ]);
+    const [result1, result2] = await Promise.all([client1.listTools(), client2.listTools()]);
     assert.ok(result1.tools.length > 0, "session 1 should have tools");
     assert.ok(result2.tools.length > 0, "session 2 should have tools");
     assert.equal(result1.tools.length, result2.tools.length, "both sessions should have same tool count");
@@ -262,10 +265,7 @@ void test("devtools-mcp: serverArgs produce correct tool categories", async () =
     };
 
     for (const [category, probeTool] of Object.entries(categoryProbes)) {
-      assert.ok(
-        toolNames.has(probeTool),
-        `category "${category}" should be enabled (expected tool "${probeTool}")`,
-      );
+      assert.ok(toolNames.has(probeTool), `category "${category}" should be enabled (expected tool "${probeTool}")`);
     }
   } finally {
     await client.close();

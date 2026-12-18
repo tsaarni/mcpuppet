@@ -38,11 +38,10 @@ export function register(
   server.registerTool(
     "search",
     {
-      description: "Use this tool to fill gaps in your knowledge by searching the web for current, specific, or factual information that you cannot reliably answer from your training data alone. Keep the query short and simple using plain keywords only, no boolean operators (AND, OR).",
+      description:
+        "Use this tool to fill gaps in your knowledge by searching the web for current, specific, or factual information that you cannot reliably answer from your training data alone. Keep the query short and simple using plain keywords only, no boolean operators (AND, OR).",
       inputSchema: z.object({
-        query: z.string().min(1).describe(
-          "Search query."
-        ),
+        query: z.string().min(1).describe("Search query."),
       }),
     },
     async ({ query }, extra) => {

@@ -6,6 +6,7 @@ import { Stage } from "../types.ts";
 import { createLogger } from "../util/log.ts";
 
 const logger = createLogger("consent");
+
 import { dismissCookieConsent } from "./cookie-consent.browser.ts";
 
 export class CookieConsentStage extends Stage {

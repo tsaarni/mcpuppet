@@ -85,11 +85,7 @@ function formatTime(date: Date): string {
 // Updated at logger creation time, so all tags are registered before the first log line.
 let maxTagWidth = 0;
 
-function write(
-  levelName: string,
-  tag: string,
-  args: unknown[],
-): void {
+function write(levelName: string, tag: string, args: unknown[]): void {
   const cfg = levels[levelName];
   if (!cfg || cfg.level > configuredLevel) {
     return;
@@ -128,7 +124,7 @@ function write(
     parts.push(formatFields(fields));
   }
 
-  cfg.stream.write(parts.join(" ") + "\n");
+  cfg.stream.write(`${parts.join(" ")}\n`);
 }
 
 export interface Logger {
