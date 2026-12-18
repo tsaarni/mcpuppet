@@ -39,10 +39,7 @@ export class TypeSearchQueryStage extends Stage {
       ({ sel, q }) => {
         const input = document.querySelector(sel) as HTMLInputElement | null;
         if (!input) return;
-        const nativeInputValueSetter = Object.getOwnPropertyDescriptor(
-          window.HTMLInputElement.prototype,
-          "value",
-        )?.set;
+        const nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set;
         if (nativeInputValueSetter) {
           nativeInputValueSetter.call(input, q);
         } else {
@@ -50,6 +47,9 @@ export class TypeSearchQueryStage extends Stage {
         }
         input.dispatchEvent(new Event("input", { bubbles: true }));
         input.dispatchEvent(new Event("change", { bubbles: true }));
+        // Enter is delivered to the focused element. Do not rely on the page's
+        // autofocus attribute, which Chrome does not always apply.
+        input.focus();
       },
       { sel: selector, q: query },
     );
