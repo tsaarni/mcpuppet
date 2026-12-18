@@ -23,7 +23,7 @@
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@mozilla/readability": "^0.6.0",
     "async-mutex": "^0.5.0",
-    "chrome-devtools-mcp": "^1.15.0",
+    "chrome-devtools-mcp": "^1.16.0",
     "hono": "^4.13.23",
     "linkedom": "^0.18.15",
     "puppeteer": "^26.0.0",
