@@ -1,6 +1,8 @@
-# McPuppet
+<p align="center">
+  <img alt="McPuppet" src="assets/mcpuppet-logo.svg" width="240">
+</p>
 
-MCP server that provides AI agents with a local browser. Launches Chrome/Chromium via Puppeteer and exposes tools for web navigation and search. The browser runs in non-headless mode by default.
+MCP server that provides AI agents with a local browser. Launches Chrome/Chromium via [Puppeteer](https://github.com/puppeteer/puppeteer) and exposes tools for web navigation and search. The browser runs in non-headless mode by default.
 
 Each MCP session gets its own browser tab, created on first use and closed when the session ends. Multiple agents can connect at the same time with separate tabs.
 
