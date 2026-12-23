@@ -10,6 +10,8 @@ Options:
 Environment variables:
   MCPUPPET_HOST                Bind address (default: 127.0.0.1)
   MCPUPPET_PORT                HTTP port (default: 5420)
+  MCPUPPET_ALLOWED_HOSTS       Comma-separated Host header values to accept, * for any
+                               (default: MCPUPPET_HOST and loopback names, with MCPUPPET_PORT)
   MCPUPPET_HEADLESS            Run browser headless (default: false)
   MCPUPPET_COLOR_SCHEME        Force prefers-color-scheme: dark or light (follows system if empty)
   MCPUPPET_SLOW_MO             ms delay per Puppeteer action (default: 0)
@@ -40,6 +42,7 @@ import { BrowserManager } from "./browser-manager.ts";
 import { config } from "./config.ts";
 import { ConnectionManager } from "./connection-manager.ts";
 import { handleDevToolsMcpRequest, initDevToolsMcpProxy, shutdownDevToolsMcpSessions } from "./devtools-mcp-proxy.ts";
+import { ANY_HOST, hostCheck } from "./host-check.ts";
 import { DuckDuckGoSearchBackend } from "./search/duckduckgo-search.ts";
 import { GoogleSearchBackend } from "./search/google-search.ts";
 import { registerSearchBackend, resolveSearchBackend } from "./search/registry.ts";
@@ -116,6 +119,9 @@ function touchSession(sessionId: string): void {
 }
 
 const app = new Hono();
+
+// Runs before authentication and covers every endpoint.
+app.use("*", hostCheck(config.allowedHosts));
 
 app.use("*", async (c, next) => {
   if (config.authToken) {
@@ -343,6 +349,13 @@ logger.info(
 logger.info({ url: `http://${config.host}:${config.port}/mcp` }, "McPuppet listening");
 if (config.devtoolsMcp) {
   logger.info({ url: `http://${config.host}:${config.port}/devtools-mcp` }, "DevTools MCP proxy listening");
+}
+logger.info({ allowedHosts: config.allowedHosts }, "Accepting requests for these Host header values");
+if (["0.0.0.0", "::"].includes(config.host) && !process.env.MCPUPPET_ALLOWED_HOSTS) {
+  logger.warn("Only loopback names are accepted. Set MCPUPPET_ALLOWED_HOSTS to let clients on other machines connect.");
+}
+if (config.allowedHosts.includes(ANY_HOST) && !config.authToken) {
+  logger.warn("Host header check is off and no token is set: any website open in your browser may reach this server.");
 }
 if (!config.authToken) {
   logger.warn("No MCPUPPET_AUTH_TOKEN set — server is unauthenticated. Intended for localhost use only.");

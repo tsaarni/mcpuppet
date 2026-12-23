@@ -1,3 +1,4 @@
+import { parseAllowedHosts } from "./host-check.ts";
 import { detectChromeExecutable } from "./platform.ts";
 
 // Reads all runtime configuration from environment variables and exports a single typed config object.
@@ -16,6 +17,9 @@ const envColorScheme = (name: string): "dark" | "light" | "" => {
   throw new Error(`Invalid ${name}: "${process.env[name]}" (expected "dark", "light" or empty)`);
 };
 
+const port = envNumber("MCPUPPET_PORT", 5420);
+const host = process.env.MCPUPPET_HOST ?? "127.0.0.1";
+
 export const config = {
   headless: envBoolean("MCPUPPET_HEADLESS", false),
   colorScheme: envColorScheme("MCPUPPET_COLOR_SCHEME"),
@@ -29,8 +33,9 @@ export const config = {
   sessionDebugDir: process.env.MCPUPPET_SESSION_DEBUG_DIR ?? "",
   executablePath: process.env.MCPUPPET_EXECUTABLE_PATH ?? detectChromeExecutable(), // If unset, auto-detect system Chrome; fall back to Puppeteer's bundled browser.
   userDataDir: process.env.MCPUPPET_USER_DATA_DIR ?? "./.browser-data",
-  port: envNumber("MCPUPPET_PORT", 5420),
-  host: process.env.MCPUPPET_HOST ?? "127.0.0.1",
+  port,
+  host,
+  allowedHosts: parseAllowedHosts(process.env.MCPUPPET_ALLOWED_HOSTS, host, port),
   authToken: process.env.MCPUPPET_AUTH_TOKEN ?? "",
   devtoolsMcp: envBoolean("MCPUPPET_DEVTOOLS_MCP", true),
 } as const;

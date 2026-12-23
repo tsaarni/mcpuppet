@@ -14,6 +14,10 @@ If the server restarts while an agent still holds an old session ID, the server 
 
 The `/devtools-mcp` endpoint embeds `chrome-devtools-mcp` as a second MCP service on the same HTTP server. It has its own sessions, independent from `/mcp`. Both share the same Chrome instance, so an agent can navigate a page via `/mcp` and inspect it via `/devtools-mcp`.
 
+## Request checks
+
+Two checks run before any endpoint. The `Host` header must be in `MCPUPPET_ALLOWED_HOSTS`, which stops a website from reaching the server by pointing its own domain at `127.0.0.1` (DNS rebinding). Then the bearer token must match, if one is set.
+
 ## Pipelines and stages
 
 Every tool call (`fetch_url`, `search`) processes content through a pipeline - a list of stages executed in sequence.

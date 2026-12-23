@@ -70,6 +70,7 @@ All settings are environment variables:
 |---|---|---|
 | `MCPUPPET_HOST` | `127.0.0.1` | Bind address |
 | `MCPUPPET_PORT` | `5420` | HTTP port |
+| `MCPUPPET_ALLOWED_HOSTS` | _(empty)_ | Comma-separated `Host` header values to accept, e.g. `127.0.0.1:5420,mybox.lan:5420`. Replaces the default: `MCPUPPET_HOST`, `127.0.0.1`, `localhost` and `[::1]`, each with `MCPUPPET_PORT`. `*` accepts any |
 | `MCPUPPET_HEADLESS` | `false` | Run browser headless |
 | `MCPUPPET_COLOR_SCHEME` | _(empty)_ | Force `prefers-color-scheme` for all pages: `dark` or `light` (follows system theme if empty) |
 | `MCPUPPET_SLOW_MO` | `0` | ms delay per Puppeteer action (for human observation) |
@@ -95,6 +96,9 @@ node --strip-types --env-file=mysettings.env src/main.ts
 
 > [!WARNING]
 > When `MCPUPPET_AUTH_TOKEN` is not set the server accepts all requests without authentication. Intended for localhost use only (`MCPUPPET_HOST=127.0.0.1`). Do not expose on a network interface without setting a token.
+
+> [!NOTE]
+> Requests with an unexpected `Host` header get a 403 response. This stops websites from reaching the server through your browser (DNS rebinding). If clients use another name or port, such as behind a proxy, in a container, or with `MCPUPPET_HOST=0.0.0.0`, add it to `MCPUPPET_ALLOWED_HOSTS`. The check does not replace the token.
 
 > [!NOTE]
 > **Ubuntu 23.10+:** Puppeteer's bundled Chromium fails with `No usable sandbox!` due to [AppArmor user namespace restrictions](https://github.com/puppeteer/puppeteer/issues/12818). McPuppet automatically prefers `/opt/google/chrome/chrome` on Linux when available. You can also set `MCPUPPET_EXECUTABLE_PATH`.
