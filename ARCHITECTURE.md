@@ -33,11 +33,11 @@ If a stage throws, the pipeline stops. Non-critical stages like cookie consent a
 1. **UrlPolicy** - blocks private IPs, localhost, and cloud metadata endpoints. Resolves DNS to catch blocked addresses hiding behind hostnames.
 2. **Navigate** - loads the page in the browser. Optionally intercepts every outgoing request to re-validate URLs against the same policy.
 3. **RedirectGuard** - checks that redirects didn't exceed the limit and that the final URL still passes the SSRF policy. Catches cases where a public URL redirects to a blocked address.
-4. **CookieConsent** - tries to dismiss cookie banners. Knows specific consent platforms and has a heuristic fallback.
+4. **CookieConsent** - tries to dismiss cookie banners. Runs in an isolated JavaScript world, so the page cannot interfere with it. Knows specific consent platforms and has a heuristic fallback.
 5. **SanitizeAndClean** - strips scripts, styles, ads, hidden elements, navigation, and other boilerplate from the HTML.
 6. **Readability** - extracts the main article content using Mozilla Readability. Falls back to full sanitized HTML if too much content would be lost.
 7. **ToMarkdown** - converts HTML to Markdown.
-8. **ContentFence** - wraps output in a tagged XML fence with a random nonce, marking it as untrusted. The nonce prevents page content from closing the fence with a predictable tag like `</external-content>` to escape and inject instructions. Defense against prompt injection from page content.
+8. **ContentFence** - wraps output in a tagged XML fence with a random nonce, marking it as untrusted. The nonce prevents page content from closing the fence with a predictable tag like `</external-content>` to escape and inject instructions. Defense against prompt injection from page content. If a tool call fails, the error text is fenced too, because it can contain words chosen by the page.
 
 ## Search pipelines
 

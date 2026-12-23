@@ -8,7 +8,7 @@ import { z } from "zod";
 import { config } from "../config.ts";
 import type { ConnectionManager } from "../connection-manager.ts";
 import { runPipeline } from "../pipeline.ts";
-import { ContentFenceStage } from "../stages/content-fence.ts";
+import { ContentFenceStage, fencedErrorResult } from "../stages/content-fence.ts";
 import { CookieConsentStage } from "../stages/cookie-consent.ts";
 import { NavigateStage } from "../stages/navigate.ts";
 import { ReadabilityStage } from "../stages/readability.ts";
@@ -105,6 +105,8 @@ export function register(server: McpServer, connectionManager: ConnectionManager
         return {
           content: [{ type: "text", text: result.contentMarkdown }],
         };
+      } catch (error) {
+        return fencedErrorResult("fetch_url", url, error);
       } finally {
         release();
       }

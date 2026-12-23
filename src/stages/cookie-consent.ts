@@ -7,7 +7,8 @@ import { createLogger } from "../util/log.ts";
 
 const logger = createLogger("consent");
 
-import { dismissCookieConsent } from "./cookie-consent.browser.ts";
+import { type DismissResult, dismissCookieConsent } from "./cookie-consent.browser.ts";
+import { evaluateIsolated } from "./evaluate-isolated.ts";
 
 export class CookieConsentStage extends Stage {
   async execute(ctx: StageContext): Promise<StageContext> {
@@ -44,8 +45,15 @@ export class CookieConsentStage extends Stage {
       return ctx;
     }
 
-    // Try to dismiss the consent banner
-    const result = await ctx.page.evaluate(dismissCookieConsent);
+    // Try to dismiss the consent banner. The page must not be able to influence the script or fail the fetch.
+    let result: DismissResult;
+    try {
+      result = await evaluateIsolated(ctx.page, dismissCookieConsent);
+    } catch {
+      logger.warn("Cookie consent dismissal failed, continuing without it");
+      ctx.warnings.push("Could not dismiss the cookie consent dialog.");
+      return ctx;
+    }
 
     if (result.dismissed) {
       logger.info({ cmp: result.cmp }, "Dismissed cookie consent dialog");

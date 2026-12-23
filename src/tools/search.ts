@@ -6,7 +6,7 @@ import { z } from "zod";
 
 import type { ConnectionManager } from "../connection-manager.ts";
 import type { SearchBackend, SearchResult } from "../search/interface.ts";
-import { fenceExternalContent } from "../stages/content-fence.ts";
+import { fencedErrorResult, fenceExternalContent } from "../stages/content-fence.ts";
 import { createLogger } from "../util/log.ts";
 
 const logger = createLogger("search");
@@ -71,6 +71,8 @@ export function register(
         return {
           content: [{ type: "text", text: result.markdown }],
         };
+      } catch (error) {
+        return fencedErrorResult("search", state.page.url(), error);
       } finally {
         release();
       }

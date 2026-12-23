@@ -1,4 +1,4 @@
-// Browser-side script injected via page.evaluate() to dismiss cookie consent dialogs.
+// Browser-side script run in an isolated world to dismiss cookie consent dialogs.
 
 interface CmpSelector {
   selector: string | null;

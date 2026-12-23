@@ -39,6 +39,16 @@ export function fenceExternalContent(sourceUrl: string, content: string): string
   ].join("\n");
 }
 
+/**
+ * Builds the tool result for a failed page operation. Error text can contain words chosen by the page,
+ * so it is fenced like page content instead of being returned as the tool's own message.
+ */
+export function fencedErrorResult(toolName: string, sourceUrl: string, error: unknown) {
+  const message = error instanceof Error ? error.message : String(error);
+  const text = `${toolName} failed. Error details, which may include text from the page:\n${fenceExternalContent(sourceUrl, message)}`;
+  return { isError: true, content: [{ type: "text" as const, text }] };
+}
+
 export class ContentFenceStage extends Stage {
   execute(ctx: StageContext): StageContext {
     if (!ctx.url) {
